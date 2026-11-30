@@ -510,3 +510,34 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
 
 /* משימת צד: סיכה קטנה וכסופה */
 .pin--side .pin__disc { background-color: #b9c2cf; border-style: dashed; scale: 0.82; }
+
+/* תמונה מהסרטון בכרטיס של הסיכה */
+.pin__thumb { position: relative; display: block; width: 240px; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #000; }
+.pin__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pin__thumb--play::after { content: '▶'; position: absolute; inset: 0; margin: auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 16px; padding-inline-start: 3px; box-sizing: border-box; }
+
+/* ── המסע בדקה ── */
+.btn--tour { background: var(--m-gold) !important; color: var(--m-gold-ink, #1b1405) !important; border-color: transparent !important; font-weight: 700; }
+.is-tour .pin__card, .is-tour .ahead-tag, .is-tour .opening { opacity: 0 !important; pointer-events: none; }
+.tour {
+  position: absolute; z-index: 30; left: 50%; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 70px); translate: -50% 0;
+  width: min(560px, calc(100% - 32px)); display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;
+  padding: 12px; border-radius: 18px; background: rgba(8, 12, 22, 0.9); border: 1px solid var(--m-edge); color: var(--m-txt);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.tour[hidden] { display: none; }
+.tour.is-in { animation: tourIn 0.45s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)); }
+@keyframes tourIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+.tour__media { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.tour__media img { width: 100%; height: 100%; object-fit: cover; }
+.tour__text { display: grid; gap: 6px; min-width: 0; }
+.tour__kicker { margin: 0; font: 600 13px/1 var(--m-body); color: var(--m-gold); }
+.tour__title { margin: 0; font: 700 30px/0.95 var(--m-display); overflow-wrap: anywhere; }
+.tour__counts { display: flex; gap: 10px; margin: 0; font: 700 16px/1 var(--m-body); }
+.tour__bar { display: block; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.tour__bar i { display: block; height: 100%; background: var(--m-gold); transition: width 0.4s; }
+.tour__stop { position: absolute; top: -12px; inset-inline-start: -12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--m-edge); background: #0b1020; color: #fff; font-size: 16px; cursor: pointer; }
+@media (max-width: 760px), (pointer: coarse) {
+  .tour { grid-template-columns: 1fr; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 84px); }
+  .tour__title { font-size: 24px; }
+}

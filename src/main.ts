@@ -15,6 +15,7 @@ import { loginError } from './auth';
 import { createMissionHud, legend } from './mission';
 import { createControl } from './control';
 import { COUNTERS, countOf, kickSlug, playMs, type Clip, type CounterName, type LiveData } from './data/types';
+import { ytThumbOf } from './youtube';
 
 const store = createStore();
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
@@ -163,9 +164,13 @@ function rebuild() {
     if (img) disc.style.backgroundImage = `url("${img.replace(/"/g, '%22')}")`;
     else if (m.is_milestone) disc.textContent = String(i + 1);
     const meta = metaText(m);
+    // תמונה בכרטיס הסיכה: התמונה של העצירה, ואם אין – מהסרטון ב-YouTube; ▶ כשיש סרטון
+    const thumb = img ?? ytThumbOf(m.recap_url);
+    const hasVideo = !!ytThumbOf(m.recap_url);
     const card = h(
       'span',
       { class: 'pin__card' },
+      thumb ? h('span', { class: `pin__thumb${hasVideo ? ' pin__thumb--play' : ''}` }, h('img', { src: thumb, alt: '', loading: 'lazy' })) : null,
       h('span', { class: 'pin__kind' }, `${kindLabel(m)} ${stopNo(i)}`),
       h('span', { class: 'pin__title' }, m.title),
       m.summary ? h('span', { class: 'pin__teaser' }, m.summary) : null,
@@ -1018,6 +1023,74 @@ function stopCinema() {
   focus = snapF(focus);
 }
 q('[data-cinema]').onclick = startCinema;
+
+// ── "המסע בדקה": המצלמה עוברת עצירה אחרי עצירה, עם כרטיס גדול (תמונה מהסרטון, מספר, שם, מונים) ──
+let touring = false;
+let tourTimer = 0;
+const tourCard = h('div', { class: 'tour', hidden: true, role: 'status', ariaLive: 'polite' });
+stage.append(tourCard);
+function startTour() {
+  if (!data || !data.missions.length) return;
+  stopCinema();
+  touring = true;
+  userClosed = true;
+  closePanel();
+  stage.classList.add('is-tour');
+  const ms = data.missions;
+  const last = Math.max(0, cur);
+  const stopBtn = h('button', { type: 'button', class: 'tour__stop', ariaLabel: 'עצירת המסע' }, '✕');
+  stopBtn.onclick = (e) => (e.stopPropagation(), stopTour());
+  const step = (i: number) => {
+    if (!touring) return;
+    if (i > last) {
+      tourTimer = window.setTimeout(() => {
+        stopTour();
+        goTo(cur);
+      }, 1800);
+      return;
+    }
+    const m = ms[i];
+    goTo(i);
+    const pic = safeUrl(m.image_url) ?? ytThumbOf(m.recap_url, 'hqdefault');
+    const counts = liveData ? COUNTERS.map((c) => ({ c, n: countOf(liveData!, c.key, m.id) })).filter((x) => x.n) : [];
+    tourCard.hidden = false;
+    fill(
+      tourCard,
+      stopBtn,
+      h('div', { class: 'tour__media' }, pic ? h('img', { src: pic, alt: '' }) : null),
+      h(
+        'div',
+        { class: 'tour__text' },
+        h('p', { class: 'tour__kicker' }, `${m.is_milestone ? '🏆 מיילסטון' : kindLabel(m)} · ${i + 1}/${last + 1}`),
+        h('h3', { class: 'tour__title' }, m.title),
+        counts.length ? h('p', { class: 'tour__counts' }, ...counts.map(({ c, n }) => h('span', {}, `${c.emoji} ${n}`))) : null,
+        (() => {
+          const bar = h('i');
+          bar.style.width = `${((i + 1) / (last + 1)) * 100}%`;
+          return h('span', { class: 'tour__bar' }, bar);
+        })(),
+      ),
+    );
+    tourCard.classList.remove('is-in');
+    void tourCard.offsetWidth;
+    tourCard.classList.add('is-in');
+    // מיילסטון מקבל קצת יותר זמן; סה"כ כדקה גם כשיש עשרות עצירות
+    const base = Math.max(900, Math.min(1700, 60000 / (last + 1)));
+    tourTimer = window.setTimeout(() => step(i + 1), m.is_milestone ? base * 1.8 : base);
+  };
+  step(0);
+}
+function stopTour() {
+  if (!touring) return;
+  touring = false;
+  clearTimeout(tourTimer);
+  stage.classList.remove('is-tour');
+  tourCard.hidden = true;
+}
+q('[data-tour]').onclick = startTour;
+addEventListener('wheel', () => touring && stopTour(), { passive: true });
+stage.addEventListener('pointerdown', (e) => touring && !(e.target as HTMLElement).closest('.tour') && stopTour());
+addEventListener('keydown', (e) => e.key === 'Escape' && touring && stopTour());
 // כל מגע/גלילה עוצרים את הטיסה
 addEventListener('wheel', () => cinema && stopCinema(), { passive: true });
 stage.addEventListener('pointerdown', () => cinema && stopCinema());
