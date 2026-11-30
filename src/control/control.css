@@ -679,3 +679,36 @@ button.pc__opt:active { transform: scale(0.985); }
 .mkp__hero--video video, .mkp__hero--video iframe { width: 100%; height: 100%; border: 0; object-fit: contain; }
 .mkp__hero--video img { width: 100%; height: 100%; object-fit: cover; }
 .ed-emoji--auto { font-size: 12px; font-weight: 600; }
+
+/* ── גרפים של הסאבתון (צבעי המונים נבדקו מול הרקע הכהה) ── */
+.cx-box { position: relative; --cx-0: #e94f84; --cx-1: #3b8fe8; --cx-2: #bb8d00; }
+.cx-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.cx-grid { stroke: rgba(255, 255, 255, 0.08); stroke-width: 1; }
+.cx-grid--v { stroke-dasharray: 2 4; }
+.cx-axis { fill: var(--m-txt-3); font: 500 11px var(--m-body); }
+.cx-line { fill: none; stroke: var(--m-gold); stroke-width: 2; stroke-linejoin: round; }
+.cx-area { fill: rgba(246, 200, 30, 0.1); }
+.cx-ms { fill: var(--m-gold); stroke: #0a0e18; stroke-width: 2; }
+.cx-mslab { fill: var(--m-txt); font: 600 11px var(--m-body); paint-order: stroke; stroke: #0a0e18; stroke-width: 3px; }
+.cx-cross { stroke: var(--m-txt-3); stroke-width: 1; }
+.cx-dot { fill: var(--m-txt); stroke: #0a0e18; stroke-width: 2; }
+.cx-tip { position: absolute; z-index: 3; display: grid; gap: 2px; max-width: 240px; padding: 8px 10px; border-radius: 10px; background: #111829; border: 1px solid var(--m-edge-2); color: var(--m-txt); font: 400 12px/1.35 var(--m-body); pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.cx-tip[hidden] { display: none; }
+.cx-tip b { font-weight: 700; font-size: 13px; }
+.cx-tip span { color: var(--m-txt-2); }
+.cx-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font: 500 13px var(--m-body); color: var(--m-txt-2); }
+.cx-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cx-sw { width: 12px; height: 12px; border-radius: 3px; }
+.cx-c0 { background: var(--cx-0); }
+.cx-c1 { background: var(--cx-1); }
+.cx-c2 { background: var(--cx-2); }
+.cx-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cx-stack li { display: grid; grid-template-columns: minmax(110px, 38%) 1fr 28px; gap: 10px; align-items: center; }
+.cx-name { all: unset; cursor: pointer; font: 500 13px/1.25 var(--m-body); color: var(--m-txt); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-name:hover { color: var(--m-gold); }
+.cx-track { display: block; }
+.cx-bar { display: flex; gap: 2px; height: 14px; }
+.cx-seg { display: block; min-width: 4px; border-radius: 0; }
+.cx-seg:last-child { border-radius: 4px 0 0 4px; }
+.cx-seg:only-child { border-radius: 4px; }
+.cx-total { font: 700 14px var(--m-body); color: var(--m-txt); text-align: center; font-variant-numeric: tabular-nums; }
