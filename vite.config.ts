@@ -14,6 +14,7 @@ export default defineConfig({
         phone: resolve(__dirname, 'phone.html'),
         phoneStats: resolve(__dirname, 'phone-stats.html'),
         install: resolve(__dirname, 'install.html'),
+        wrapped: resolve(__dirname, 'wrapped.html'),
       },
     },
   },
