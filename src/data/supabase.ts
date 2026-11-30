@@ -439,9 +439,11 @@ export function createSupabaseStore(url: string, key: string): Store {
     async saveMission(m) {
       const r = await sb.from('missions').upsert(m);
       // מסד שעוד לא עודכן (בלי העמודות של טיוטות/סיום/קליפ) – שומרים בלי השדות החדשים, כדי שהעריכה בלייב לא תיתקע
-      if (r.error && /published|finished_at|clip_start|clip_end|column/i.test(r.error.message)) {
-        const { published: _p, finished_at: _f, clip_start: _a, clip_end: _b, ...old } = m;
+      if (r.error && /published|finished_at|clip_start|clip_end|is_side|column/i.test(r.error.message)) {
+        const { published: _p, finished_at: _f, clip_start: _a, clip_end: _b, is_side: _s, ...old } = m;
         check(await sb.from('missions').upsert(old));
+        // משימת צד דורשת את העמודה is_side (update-side-missions.sql)
+        if (m.is_side && /is_side/.test(r.error.message)) throw new Error('נשמר, אבל בלי "משימת צד": צריך להריץ את update-side-missions.sql בשרת');
       } else check(r);
     },
     async deleteMission(id) {

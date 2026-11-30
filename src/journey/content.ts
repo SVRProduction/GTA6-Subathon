@@ -13,7 +13,7 @@ export function metaText(m: Mission) {
   return [day, m.chapter || ''].filter(Boolean).join(' · ');
 }
 
-export const kindLabel = (m: Mission) => (m.is_milestone ? 'מיילסטון' : m.kind === 'moment' ? 'רגע מהלייב' : 'משימה');
+export const kindLabel = (m: Mission) => (m.is_milestone ? 'מיילסטון' : m.is_side ? 'משימת צד' : m.kind === 'moment' ? 'רגע מהלייב' : 'משימה');
 
 /** וידאו שאפשר לנגן בתוך העמוד (קובץ ישיר או YouTube); קישורי Kick נפתחים בלשונית */
 export function videoEmbed(url: string): HTMLElement | null {

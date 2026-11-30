@@ -8,6 +8,7 @@ import { createPicker } from './picker';
 
 const VIDEO_MAX_MB = 50;
 import { markersPanel, pollsPanel, storiesPanel } from './extras';
+import { youtubePanel } from './youtube';
 
 const DEFAULT_MAP = `${import.meta.env.BASE_URL}map.webp`;
 const mapUrl = () => safeUrl(data.settings.map_image_url) || DEFAULT_MAP;
@@ -666,6 +667,7 @@ function render() {
       missions.length ? list : h('p', { class: 'empty' }, 'עדיין אין עצירות. מוסיפים את המשימה הראשונה כשהלייב מתחיל.'),
     ),
     draftsPanel(),
+    youtubePanel({ data, store, run, twice }),
     storiesPanel({ store, ex, data, run, twice }),
     pollsPanel({ store, ex, data, run, twice }),
     markersPanel({ store, ex, data, run, twice }),

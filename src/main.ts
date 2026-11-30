@@ -175,7 +175,7 @@ function rebuild() {
       'button',
       {
         type: 'button',
-        class: `pin pin--${state} ${m.is_milestone ? 'pin--ms' : 'pin--dot'} ${clipsByStop.has(i) ? 'pin--clip' : ''} ${m.finished_at ? 'pin--done' : ''}`,
+        class: `pin pin--${state} ${m.is_milestone ? 'pin--ms' : 'pin--dot'} ${clipsByStop.has(i) ? 'pin--clip' : ''} ${m.finished_at ? 'pin--done' : ''} ${m.is_side ? 'pin--side' : ''}`,
         ariaLabel: `${kindLabel(m)} ${i + 1}: ${m.title}`,
         onclick: () => {
           // מצב עריכה (מודים): לחיצה על עצירה פותחת ישר את טופס העריכה – שמירה, הזזה ומחיקה
