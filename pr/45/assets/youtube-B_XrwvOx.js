@@ -1,0 +1,1 @@
+var e=/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|live\/|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/;function t(t){return(t??``).match(e)?.[1]??null}var n=(e,t=`mqdefault`)=>`https://i.ytimg.com/vi/${e}/${t}.jpg`,r=(e,r)=>{let i=t(e);return i?n(i,r):null};export{r as n,n as r,t};
