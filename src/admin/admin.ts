@@ -204,7 +204,7 @@ function openEditor(m: Mission, isNew: boolean) {
   const title = h('input', { value: m.title, required: true, maxLength: 80 });
   const summary = h('textarea', { value: m.summary, rows: 2, maxLength: 200 });
   const body = h('textarea', { value: m.body, rows: 5 });
-  const kind = h('select', {}, h('option', { value: 'mission' }, 'משימה'), h('option', { value: 'moment' }, 'קטע חשוב'));
+  const kind = h('select', {}, h('option', { value: 'mission' }, 'משימה'), h('option', { value: 'moment' }, 'משימת צד'));
   kind.value = m.kind;
   const milestone = h('input', { type: 'checkbox', checked: m.is_milestone });
   const day = h('input', { type: 'number', min: '1', value: m.stream_day ? String(m.stream_day) : '' });
@@ -613,7 +613,7 @@ function render() {
           'div',
           { class: 'info' },
           h('strong', {}, m.title || '(ללא שם)'),
-          h('small', {}, [m.is_milestone ? 'מיילסטון' : m.kind === 'moment' ? 'קטע' : 'משימה', m.stream_day ? `יום ${m.stream_day}` : '', fmtDate(m.happened_at), i === cur ? 'כאן אנחנו עכשיו' : ''].filter(Boolean).join('  |  ')),
+          h('small', {}, [m.is_milestone ? 'מיילסטון' : m.kind === 'moment' ? 'משימת צד' : 'משימה', m.stream_day ? `יום ${m.stream_day}` : '', fmtDate(m.happened_at), i === cur ? 'כאן אנחנו עכשיו' : ''].filter(Boolean).join('  |  ')),
         ),
         h(
           'div',

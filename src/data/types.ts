@@ -28,9 +28,9 @@ export interface Mission {
   /** קליפ מהלייב: דקת התחלה וסיום מתחילת השידור ("1:23:10") – השרת חותך ושומר */
   clip_start?: string | null;
   clip_end?: string | null;
-  /** משימת צד (לא חלק מהסיפור הראשי) */
-  is_side?: boolean;
 }
+/** משימת צד: נשמרת כ-kind = 'moment' (עמודה שכבר קיימת – בלי שינוי במסד הנתונים) */
+export const isSide = (m: Pick<Mission, 'kind'>) => m.kind === 'moment';
 
 export interface Settings {
   title: string;

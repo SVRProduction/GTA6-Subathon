@@ -1,7 +1,7 @@
 // ניהול מרוכז של קישורי YouTube של כל העצירות: חיפוש, סינון, עריכה/החלפה/מחיקה, וסימון משימת צד.
 // כל שמירה מעדכנת את העצירה עצמה (אותה שורה ב-missions), והאתר מתעדכן תוך כ-10 שניות.
 import { h } from '../dom';
-import type { Data, Mission, Store } from '../data/types';
+import { isSide as sideOf, type Data, type Mission, type Store } from '../data/types';
 import { ytId, ytThumbUrl } from '../youtube';
 
 type Filter = 'all' | 'main' | 'side' | 'none' | 'other';
@@ -30,7 +30,7 @@ export function youtubePanel(ctx: {
     ...published.map((m, i) => ({ m, no: i + 1 })),
     ...(data.drafts ?? []).map((m) => ({ m, no: null })),
   ];
-  const isSide = (m: Mission) => !!m.is_side;
+  const isSide = (m: Mission) => sideOf(m);
   const countMain = all.filter((x) => !isSide(x.m)).length;
   const countSide = all.length - countMain;
   const countNone = all.filter((x) => !x.m.recap_url).length;
@@ -72,7 +72,7 @@ export function youtubePanel(ctx: {
     const del = h('button', { type: 'button', class: 'danger', disabled: !m.recap_url }, 'מחיקה');
     del.onclick = (e: MouseEvent) => twice(e, () => save(m, { recap_url: null }, `הקישור של "${m.title}" נמחק`));
     const side = h('input', { type: 'checkbox', checked: isSide(m) });
-    side.onchange = () => save(m, { is_side: side.checked }, side.checked ? `"${m.title}" סומנה כמשימת צד` : `"${m.title}" חזרה למשימות הראשיות`);
+    side.onchange = () => save(m, { kind: side.checked ? 'moment' : 'mission' }, side.checked ? `"${m.title}" סומנה כמשימת צד` : `"${m.title}" חזרה למשימות הראשיות`);
     const li = h(
       'li',
       { class: `yt__row${m.published === false ? ' is-draft' : ''}` },
