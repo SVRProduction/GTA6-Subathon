@@ -4,6 +4,7 @@ import { countOf, currentIndex, liveStories, MARKER_TYPES, playMs, statusFresh, 
 import { h } from '../dom';
 import { fmtPlay } from '../live';
 import { markerIcon } from './icons';
+import { countersChart, journeyChart } from './charts';
 
 const num = (n: number, digits = 0) => n.toLocaleString('he-IL', { maximumFractionDigits: digits, minimumFractionDigits: digits });
 
@@ -99,7 +100,9 @@ export function statsView(d: Data, l: LiveData | null, ex: Extras | null, opts: 
         h('div', { class: 'is-wide' }, h('dt', {}, 'אנחנו עכשיו ב'), h('dd', {}, missions[cur] ? link(`עצירה ${cur + 1}: ${missions[cur].title}`, () => opts.openStop(cur)) : '–')),
       ),
     ),
+    h('section', { class: 'sx-card' }, h('h3', {}, 'המסע לאורך הזמן'), h('p', { class: 'sx-foot' }, 'כמה עצירות נסגרו עד כל רגע בסאבתון. ריחוף מראה את העצירה, לחיצה פותחת אותה.'), journeyChart(d, { openStop: opts.openStop })),
     h('section', { class: 'sx-card' }, h('h3', {}, 'שעות משחק לפי יום'), bars(perDay(l))),
+    h('section', { class: 'sx-card' }, h('h3', {}, 'מוות, מעצרים וכישלונות לפי משימה'), countersChart(d, l, { openStop: opts.openStop })),
     h(
       'div',
       { class: 'sx-split' },
