@@ -507,3 +507,6 @@ kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; 
   .mapcount__i b { font-size: 28px; }
   .mapcount__i small { display: none; }
 }
+
+/* משימת צד: סיכה קטנה וכסופה */
+.pin--side .pin__disc { background-color: #b9c2cf; border-style: dashed; scale: 0.82; }

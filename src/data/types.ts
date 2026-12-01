@@ -29,6 +29,8 @@ export interface Mission {
   clip_start?: string | null;
   clip_end?: string | null;
 }
+/** משימת צד: נשמרת כ-kind = 'moment' (עמודה שכבר קיימת – בלי שינוי במסד הנתונים) */
+export const isSide = (m: Pick<Mission, 'kind'>) => m.kind === 'moment';
 
 export interface Settings {
   title: string;
