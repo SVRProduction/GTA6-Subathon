@@ -712,3 +712,9 @@ button.pc__opt:active { transform: scale(0.985); }
 .cx-seg:last-child { border-radius: 4px 0 0 4px; }
 .cx-seg:only-child { border-radius: 4px; }
 .cx-total { font: 700 14px var(--m-body); color: var(--m-txt); text-align: center; font-variant-numeric: tabular-nums; }
+.sx-wrapped { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(120deg, rgba(246, 200, 30, 0.2), rgba(246, 200, 30, 0.05)); border: 1px solid rgba(246, 200, 30, 0.45); color: var(--m-txt); text-decoration: none; }
+.sx-wrapped span { display: grid; gap: 2px; }
+.sx-wrapped b { font: 700 18px/1.2 var(--m-body); color: var(--m-gold); }
+.sx-wrapped small { color: var(--m-txt-2); font-size: 13px; }
+.sx-wrapped i { font-style: normal; font-size: 22px; color: var(--m-gold); }
+.sx-wrapped:hover { border-color: var(--m-gold); }

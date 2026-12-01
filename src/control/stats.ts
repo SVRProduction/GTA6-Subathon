@@ -72,6 +72,7 @@ export function statsView(d: Data, l: LiveData | null, ex: Extras | null, opts: 
     return b;
   };
   return [
+    h('a', { class: 'sx-wrapped', href: `${import.meta.env.BASE_URL}wrapped.html` }, h('span', {}, h('b', {}, '✨ ה-Wrapped של הסאבתון'), h('small', {}, 'כל המסע במסכים: השיאים, הצ׳אט והסיפור – עם כרטיס שיתוף')), h('i', {}, '←')),
     h(
       'section',
       { class: 'sx-tiles', ariaLabel: 'המספרים הגדולים' },

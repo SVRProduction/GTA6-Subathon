@@ -733,6 +733,8 @@ function renderHome() {
     live
       ? h('div', { className: 'home-count' }, ...([['deaths', '💀', 'מוות'], ['arrests', '🚓', 'מעצרים'], ['fails', '❌', 'כישלונות']] as const).map(([k, e, l]) => h('span', { className: 'home-count__i' }, h('i', {}, e), h('b', {}, num(countOf(live!, k))), h('small', {}, l))))
       : null,
+    // ה-Wrapped של הסאבתון
+    d.missions.length > 2 ? h('a', { className: 'home-wrapped', href: `${B}wrapped.html` }, h('span', {}, h('b', {}, '✨ ה-Wrapped של הסאבתון'), h('small', {}, 'כל המסע במספרים, השיאים והסיפור')), h('i', {}, '←')) : null,
     nowCard ??
       h(
         'article',

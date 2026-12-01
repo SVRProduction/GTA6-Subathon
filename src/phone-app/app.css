@@ -352,3 +352,9 @@ body[data-tab='clips'] .app { background: #0b0814; }
 .vod-note { margin: 0; }
 .player .vod-bar { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 1; padding: 0; color: #fff; text-shadow: 0 1px 3px #000; pointer-events: none; }
 .player .vod-bar a { pointer-events: auto; }
+/* קישור ל-Wrapped */
+.home-wrapped { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 16px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(120deg, #17130a, #2a2210); color: #fff; text-decoration: none; box-shadow: var(--shadow-sm); }
+.home-wrapped span { display: grid; gap: 2px; }
+.home-wrapped b { font-size: 17px; color: #f6c81e; }
+.home-wrapped small { font-size: 13px; color: #e8dcc0; }
+.home-wrapped i { font-style: normal; font-size: 22px; color: #f6c81e; }
